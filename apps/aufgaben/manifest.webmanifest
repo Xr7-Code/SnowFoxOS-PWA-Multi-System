@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "SnowFox · Aufgaben",
+  "short_name": "Aufgaben",
+  "description": "Aufgaben planen und erledigen",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./#/aufgaben",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#15161A",
+  "theme_color": "#15161A",
+  "categories": ["productivity" ],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "../../core/icons/apps/aufgaben-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/aufgaben-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/aufgaben-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

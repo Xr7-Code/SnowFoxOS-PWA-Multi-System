@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "SnowFox · Werkzeuge",
+  "short_name": "Werkzeuge",
+  "description": "Kleine Helfer für den Alltag",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./#/werkzeuge",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#15161A",
+  "theme_color": "#15161A",
+  "categories": ["utilities" ],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "../../core/icons/apps/werkzeuge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/werkzeuge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/werkzeuge-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "SnowFox · Reader",
+  "short_name": "Reader",
+  "description": "Artikel offline lesen",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./#/reader",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#15161A",
+  "theme_color": "#15161A",
+  "categories": ["news","education" ],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "../../core/icons/apps/reader-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/reader-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/reader-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

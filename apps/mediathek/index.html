@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SnowFox · Mediathek</title>
+  <meta name="description" content="Gespeichertes, Verlauf und Playlists">
+  <meta name="application-name" content="SnowFox Mediathek">
+  <meta name="theme-color" content="#15161A">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mediathek">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../../core/icons/apps/mediathek-96.png">
+  <link rel="apple-touch-icon" href="../../core/icons/apps/mediathek-192.png">
+  <meta property="og:title" content="SnowFox · Mediathek">
+  <meta property="og:description" content="Gespeichertes, Verlauf und Playlists">
+  <link rel="preload" href="../../core/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../core/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../core/css/tokens.css">
+  <link rel="stylesheet" href="../../core/css/base.css">
+  <link rel="stylesheet" href="../../core/css/shell.css">
+  <link rel="stylesheet" href="../../core/css/components.css">
+  <link rel="stylesheet" href="../../core/css/apps.css">
+  <!-- App-Override: diese PWA öffnet direkt auf /mediathek -->
+  <script>
+    if (!location.hash || location.hash === "#") {
+      history.replaceState(null, "", "#/mediathek");
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Seitennavigation">
+      <a class="brand" href="#/mediathek" aria-label="SnowFox Mediathek">
+        <span class="brand-mark"><img src="../../core/assets/img/fox.png" alt="" width="30" height="27"></span>
+        <span class="brand-text">
+          <span class="brand-name">SNOWFOX</span>
+          <span class="brand-sub">Mediathek</span>
+        </span>
+      </a>
+      <nav class="nav" id="sidebar-nav" aria-label="Apps"></nav>
+      <div class="sidebar-foot">
+        <div class="storage-mini">
+          <div class="storage-mini-head"><span>Speicher</span><span id="storage-mini-value">–</span></div>
+          <div class="storage-mini-bar"><span id="storage-mini-bar" style="width:0%"></span></div>
+        </div>
+        <a class="sidebar-profile" href="#/einstellungen">
+          <span class="avatar">SF</span>
+          <span class="who"><strong>Lokal</strong><span>Kein Konto</span></span>
+          <span id="profile-chevron" aria-hidden="true"></span>
+        </a>
+      </div>
+    </aside>
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="sidebar"></button>
+        <div class="crumbs">
+          <span class="crumb-app" id="crumb-app">Mediathek</span>
+          <span class="crumb-sub" id="crumb-sub"></span>
+        </div>
+        <button class="search-trigger" id="search-trigger" type="button" data-open-palette aria-label="Befehlspalette öffnen"></button>
+        <div class="topbar-actions">
+          <span class="net-pill hidden" id="net-pill" role="status">offline</span>
+          <button class="btn btn-sm btn-primary install-btn hidden" id="install-btn" type="button"></button>
+          <button class="icon-btn" id="theme-btn" type="button" aria-label="Design wechseln" title="Design wechseln"></button>
+          <span class="clock-top" id="clock-top" aria-label="Uhrzeit"></span>
+          <a class="icon-btn" id="settings-btn" href="#/einstellungen" aria-label="Einstellungen" title="Einstellungen"></a>
+        </div>
+      </header>
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Hauptnavigation"></nav>
+  <dialog id="modal"></dialog>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <noscript><p style="padding:40px;font-family:monospace">SnowFox braucht JavaScript.</p></noscript>
+  <script type="module" src="../../core/js/main.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () =>
+        navigator.serviceWorker.register("./sw.js")
+          .catch((err) => console.warn("[Mediathek] SW-Fehler:", err))
+      );
+    }
+  </script>
+</body>
+</html>

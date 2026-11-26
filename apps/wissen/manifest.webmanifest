@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "SnowFox · Wissen",
+  "short_name": "Wissen",
+  "description": "Karteikarten und Spaced Repetition",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./#/wissen",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#15161A",
+  "theme_color": "#15161A",
+  "categories": ["education" ],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "../../core/icons/apps/wissen-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/wissen-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/wissen-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

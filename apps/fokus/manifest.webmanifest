@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "SnowFox · Fokus",
+  "short_name": "Fokus",
+  "description": "Pomodoro-Timer und Klangkulisse",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./#/fokus",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#15161A",
+  "theme_color": "#15161A",
+  "categories": ["productivity" ],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "../../core/icons/apps/fokus-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/fokus-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../../core/icons/apps/fokus-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
