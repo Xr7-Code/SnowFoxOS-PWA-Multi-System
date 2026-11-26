@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="de" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SnowFox · Ökosystem</title>
+  <meta name="description" content="Dein privates App-Ökosystem. Alles lokal, alles installierbar.">
+  <meta name="theme-color" content="#15161A">
+  <link rel="icon" href="core/icons/favicon.ico">
+  <link rel="apple-touch-icon" href="core/icons/apple-touch-icon.png">
+  <link rel="manifest" href="core/manifest.webmanifest">
+  <link rel="preload" href="core/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="core/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "InterVariable";
+      src: url("core/assets/fonts/InterVariable.woff2") format("woff2");
+      font-weight: 100 900; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("core/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: #15161A;
+      background-image: radial-gradient(#20232B 0.7px, transparent 0.7px);
+      background-size: 22px 22px;
+      color: #E5E9F0;
+      font-family: "InterVariable", system-ui, sans-serif;
+      font-size: 15px;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: linear-gradient(180deg, #15161A 0%, transparent 34%, transparent 70%, #15161A 100%);
+    }
+
+    .launcher {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 28px 80px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 52px;
+    }
+    .hero img { width: 52px; height: 47px; }
+    .hero-text {}
+    .hero-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #9B59B6;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 650;
+      letter-spacing: -.025em;
+      margin: 0;
+    }
+    .hero-title .dot { color: #9B59B6; }
+    .hero-sub {
+      margin-top: 5px;
+      color: #8A919E;
+      font-size: 13px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .section-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #8A919E;
+      margin: 0 0 14px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .app-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid #292C35;
+      border-radius: 14px;
+      background: #1B1D23;
+      text-decoration: none;
+      color: #E5E9F0;
+      transition: border-color 140ms, transform 140ms, background 140ms;
+    }
+    .app-tile:hover {
+      border-color: #9B59B6;
+      background: #1E2027;
+      transform: translateY(-2px);
+    }
+
+    .app-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      border: 1px solid #2B2E38;
+      overflow: hidden;
+      background: #23262E;
+    }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .app-name {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -.01em;
+    }
+    .app-desc {
+      font-size: 11.5px;
+      color: #8A919E;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .app-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+    .badge-local {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 20px;
+      padding: 0 7px;
+      border: 1px solid #292C35;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #8A919E;
+    }
+    .badge-local::before {
+      content: "";
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #A3BE8C;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid #3A3E4A;
+      border-radius: 7px;
+      background: transparent;
+      color: #E5E9F0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 140ms, color 140ms, background 140ms;
+    }
+    .open-btn:hover { border-color: #9B59B6; color: #B07CC6; background: #2A1B33; }
+
+    .suite-tile {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 22px;
+      border: 1px solid #292C35;
+      border-radius: 14px;
+      background: #1B1D23;
+      text-decoration: none;
+      color: #E5E9F0;
+      transition: border-color 140ms;
+    }
+    .suite-tile:hover { border-color: #9B59B6; }
+    .suite-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      border: 1px solid #2B2E38;
+      overflow: hidden;
+      background: #23262E;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .suite-icon img { width: 36px; height: 36px; object-fit: contain; }
+    .suite-body { flex: 1; min-width: 0; }
+    .suite-name { font-size: 16px; font-weight: 650; }
+    .suite-desc { font-size: 12px; color: #8A919E; margin-top: 3px; }
+    .suite-badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .suite-badge {
+      height: 20px;
+      padding: 0 7px;
+      border: 1px solid #292C35;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #8A919E;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer {
+      border-top: 1px solid #292C35;
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #8A919E;
+    }
+    .footer-logo img { width: 24px; height: 22px; opacity: .6; }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: #8A919E;
+    }
+    .footer-links a { color: inherit; text-decoration: none; }
+    .footer-links a:hover { color: #B07CC6; }
+
+    @media (max-width: 600px) {
+      .launcher { padding: 28px 16px 60px; }
+      .hero { gap: 14px; }
+      .hero img { width: 38px; height: 34px; }
+      .hero-title { font-size: 24px; }
+      .app-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .suite-tile { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<main class="launcher">
+
+  <div class="hero">
+    <img src="core/assets/img/fox.png" alt="SnowFox">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Privates Ökosystem</div>
+      <h1 class="hero-title">SNOW<span class="dot">FOX</span></h1>
+      <div class="hero-sub">Alles lokal. Kein Konto. Alles installierbar.</div>
+    </div>
+  </div>
+
+  <p class="section-label">Medien</p>
+  <div class="app-grid">
+    <a class="app-tile" href="apps/musik/">
+      <div class="app-icon"><img src="core/icons/apps/music-192.png" alt="Musik"></div>
+      <div>
+        <div class="app-name">Musik</div>
+        <div class="app-desc">Mixes, Radio und YouTube Music</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+    <a class="app-tile" href="apps/videos/">
+      <div class="app-icon"><img src="core/icons/apps/videos-192.png" alt="Videos"></div>
+      <div>
+        <div class="app-name">Videos</div>
+        <div class="app-desc">Kuratierte Videos und Suche</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+    <a class="app-tile" href="apps/mediathek/">
+      <div class="app-icon"><img src="core/icons/apps/library-192.png" alt="Mediathek"></div>
+      <div>
+        <div class="app-name">Mediathek</div>
+        <div class="app-desc">Gespeichertes und Verlauf</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+  </div>
+
+  <p class="section-label">Arbeit</p>
+  <div class="app-grid">
+    <a class="app-tile" href="apps/notizen/">
+      <div class="app-icon"><img src="core/icons/apps/notes-192.png" alt="Notizen"></div>
+      <div>
+        <div class="app-name">Notizen</div>
+        <div class="app-desc">Denken und Schreiben in Markdown</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+    <a class="app-tile" href="apps/aufgaben/">
+      <div class="app-icon"><img src="core/icons/apps/tasks-192.png" alt="Aufgaben"></div>
+      <div>
+        <div class="app-name">Aufgaben</div>
+        <div class="app-desc">Projekte, Prioritäten, Fälligkeit</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+    <a class="app-tile" href="apps/fokus/">
+      <div class="app-icon"><img src="core/icons/apps/focus-192.png" alt="Fokus"></div>
+      <div>
+        <div class="app-name">Fokus</div>
+        <div class="app-desc">Pomodoro-Timer und Klangkulisse</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+  </div>
+
+  <p class="section-label">Wissen</p>
+  <div class="app-grid">
+    <a class="app-tile" href="apps/wissen/">
+      <div class="app-icon"><img src="core/icons/apps/learn-192.png" alt="Wissen"></div>
+      <div>
+        <div class="app-name">Wissen</div>
+        <div class="app-desc">Karteikarten und Spaced Repetition</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+    <a class="app-tile" href="apps/reader/">
+      <div class="app-icon"><img src="core/icons/apps/reader-192.png" alt="Reader"></div>
+      <div>
+        <div class="app-name">Reader</div>
+        <div class="app-desc">Artikel offline lesen</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+  </div>
+
+  <p class="section-label">System</p>
+  <div class="app-grid">
+    <a class="app-tile" href="apps/werkzeuge/">
+      <div class="app-icon"><img src="core/icons/apps/tools-192.png" alt="Werkzeuge"></div>
+      <div>
+        <div class="app-name">Werkzeuge</div>
+        <div class="app-desc">Passwort, Einheiten, Kontrast</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+    <a class="app-tile" href="apps/ablage/">
+      <div class="app-icon"><img src="core/icons/apps/vault-192.png" alt="Ablage"></div>
+      <div>
+        <div class="app-name">Ablage</div>
+        <div class="app-desc">Lokale Dateien in IndexedDB</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+    <a class="app-tile" href="apps/einstellungen/">
+      <div class="app-icon"><img src="core/icons/apps/settings-192.png" alt="Einstellungen"></div>
+      <div>
+        <div class="app-name">Einstellungen</div>
+        <div class="app-desc">Design, Daten und Backup</div>
+      </div>
+      <div class="app-foot">
+        <span class="badge-local">lokal</span>
+        <span class="open-btn">Öffnen →</span>
+      </div>
+    </a>
+  </div>
+
+  <p class="section-label">Komplett-Suite</p>
+  <div class="app-grid">
+    <a class="suite-tile" href="core/">
+      <div class="suite-icon"><img src="core/assets/img/fox.png" alt="SnowFox Suite"></div>
+      <div class="suite-body">
+        <div class="suite-name">SnowFox · Komplett-Suite</div>
+        <div class="suite-desc">Alle Apps in einer installierbaren Shell – eine PWA, ein Homescreen-Icon, alles dabei.</div>
+        <div class="suite-badges">
+          <span class="suite-badge">12 Apps</span>
+          <span class="suite-badge">Offline-fähig</span>
+          <span class="suite-badge">Kein Konto</span>
+          <span class="suite-badge">Installierbar</span>
+        </div>
+      </div>
+      <span class="open-btn" style="flex:none">Öffnen →</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">
+      <img src="core/assets/img/fox.png" alt="">
+      SnowFox · Dein Ökosystem
+    </div>
+    <div class="footer-links">
+      <a href="core/#/einstellungen">Einstellungen</a>
+      <a href="core/#/einstellungen?section=daten">Backup</a>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
